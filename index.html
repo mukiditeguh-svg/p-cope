@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Hasil Pengobatan TB</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .form-section {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        select, button {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+            border: none;
+            padding: 12px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 5px;
+            display: none;
+        }
+        .success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+        }
+        .danger {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .probability-bar {
+            height: 25px;
+            background-color: #e9ecef;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .probability-fill {
+            height: 100%;
+            border-radius: 12px;
+            transition: width 0.5s ease;
+            text-align: right;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            line-height: 25px;
+            font-size: 14px;
+        }
+        .probability-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .model-info {
+            background-color: #e8f4f8;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .accuracy-high {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .form-row .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prediksi Hasil Pengobatan TB</h1>
+        
+        <div class="model-info">
+            <p><strong>Model Regresi Logistik Multinomial</strong> dengan akurasi prediksi <span class="accuracy-high">96.7%</span></p>
+            <p>Kategori referensi: <strong>Sembuh</strong></p>
+            <p>Berdasarkan analisis 90 kasus dengan variabel prediktor klinis dan demografis</p>
+        </div>
+
+ <form id="predictionForm">
+            <div class="form-section">
+                <h2>Data Demografis</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender">Jenis Kelamin:</label>
+                        <select id="gender" required>
+                            <option value="">Pilih Jenis Kelamin</option>
+                            <option value="1">Laki-laki</option>
+                            <option value="2">Perempuan (Referensi)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ageGroup">Kelompok Usia (tahun):</label>
+                        <select id="ageGroup" required>
+                            <option value="">Pilih Kelompok Usia</option>
+                            <option value="1">≥50 tahun</option>
+                            <option value="2">40-49 tahun</option>
+                            <option value="3">30-39 tahun</option>
+                            <option value="4">18-29 tahun (Referensi)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="imt">Indeks Massa Tubuh (IMT):</label>
+                        <select id="imt" required>
+                            <option value="">Pilih Kategori IMT</option>
+                            <option value="1"><18.5 (Kurus)</option>
+                            <option value="2">>24.9 (Gemuk) </option>
+                            <option value="4">18.5-24.9 (Normal)(Referensi)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2>Riwayat Kesehatan</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="smokingHistory">Riwayat Merokok:</label>
+                        <select id="smokingHistory" required>
+                            <option value="">Pilih Riwayat Merokok</option>
+                            <option value="1">Ya</option>
+                            <option value="2">Tidak (Referensi)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="comorbidDisease">Penyakit Komorbid:</label>
+                        <select id="comorbidDisease" required>
+                            <option value="">Pilih Status Komorbid</option>
+                            <option value="1">Ada</option>
+                            <option value="2">Tidak ada (Referensi)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tbHistory">Riwayat TB:</label>
+                        <select id="tbHistory" required>
+                            <option value="">Pilih Riwayat TB</option>
+                            <option value="1">Baru</option>
+                            <option value="2">Kambuh</option>
+                            <option value="3">Gagal Pengobatan</option>
+                            <option value="4">Lainnya (Referensi)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2>Pengobatan dan Diagnosis</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="oatRegimen">Regimen OAT:</label>
+                        <select id="oatRegimen" required>
+                            <option value="">Pilih Regimen OAT</option>
+                            <option value="1">BPaLM</option>
+                            <option value="2">Panduan Jangka Panjang/Individu</option>
+                            <option value="3">Panduan Jangka Pendek</option>
+                            <option value="4">Panduan Monoresisten INH (Referensi)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tbType">Jenis TB-RO:</label>
+                        <select id="tbType" required>
+                            <option value="">Pilih Jenis TB-RO</option>
+                            <option value="1">MDR</option>
+                            <option value="2">Pre-XDR</option>
+                            <option value="3">TB-RR (Referensi)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="treatmentDuration">Kelompok Durasi Pengobatan:</label>
+                        <select id="treatmentDuration" required>
+                            <option value="">Pilih Kelompok Durasi</option>
+                            <option value="1">>18 bulan</option>
+                            <option value="2">10-18 bulan</option>
+                            <option value="3">6-9 bulan</option>
+                            <option value="4"><6 bulan (Referensi)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2>Hasil Pemeriksaan Awal</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="initialBTA">BTA Awal:</label>
+                        <select id="initialBTA" required>
+                            <option value="">Pilih Status BTA Awal</option>
+                            <option value="1">Negatif</option>
+                            <option value="2">Positif</option>
+                            <option value="3">NA (Referensi)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="initialCulture">Kultur Awal:</label>
+                        <select id="initialCulture" required>
+                            <option value="">Pilih Status Kultur Awal</option>
+                            <option value="1">Negatif</option>
+                            <option value="2">Positif</option>
+                            <option value="3">NA (Referensi)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bcgStatus">Status BCG:</label>
+                        <select id="bcgStatus" required>
+                            <option value="">Pilih Status BCG</option>
+                            <option value="1">Tidak</option>
+                            <option value="2">Ya (Referensi)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit">Prediksi Hasil Pengobatan</button>
+        </form>
+
+    <div id="result" class="result"></div>
+</div>
+
+<!-- Panggil file JavaScript eksternal -->
+<script src="script.js"></script>
+
+</body>
+</html>
